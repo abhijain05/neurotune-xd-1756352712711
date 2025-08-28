@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="ProductRegistrationView">
+    <Title>Product Registration</Title>
+    <FormContainer id="formContainer1">
+      <FormElement id="formElementProductName">
+        <Label text="Product Name" />
+        <InputField id="inputFieldProductName" value="{/ProductName}" />
+      </FormElement>
+      <FormElement id="formElementProductCategory">
+        <Label text="Category" />
+        <DropDownByKey id="dropDownProductCategory" key="{/ProductCategory}" text="{/ProductCategoryText}" >
+          <!--  Populate with actual categories in the controller -->
+        </DropDownByKey>
+      </FormElement>
+      <FormElement id="formElementProductPrice">
+        <Label text="Price" />
+        <InputField id="inputFieldProductPrice" value="{/ProductPrice}"  />
+        <TextView id="textViewCurrency" text="EUR" />  <!-- Example Currency -->
+      </FormElement>
+      <FormElement id="formElementProductDescription">
+        <Label text="Description" />
+        <InputField id="inputFieldProductDescription"  value="{/ProductDescription}"  multiline="true" />
+      </FormElement>
+      <FormElement id="formElementProductImages">
+        <Label text="Images" />
+        <!-- Placeholder for image upload and preview.  Implementation would require more complex components/custom controls beyond basic WebDynpro -->
+        <TextView id="textViewImagePreview" text="Image Preview (Implementation Required)" />
+      </FormElement>
+    </FormContainer>
+    <Table id="tableSpecifications">
+      <Columns>
+        <Column id="columnSpecificationName">
+          <Label text="Specification" />
+        </Column>
+        <Column id="columnSpecificationValue">
+          <Label text="Value" />
+        </Column>
+      </Columns>
+      <!-- Rows would be dynamically populated from a data source -->
+    </Table>
+    <Button id="buttonSubmit" text="Submit" press="onSubmit" />
+    <MessageArea id="messageArea1"/>
+  </View>
+  <Controller name="ProductRegistrationViewController">
+    <method name="onSubmit">
+      <!--  Implementation to handle form submission and data persistence -->
+    </method>
+    <method name="onCategoryDropdownChange">
+      <!-- Handle Category Dropdown Selection Changes-->
+    </method>
+    <method name="handleImageUpload">
+      <!-- Handle Image Uploads and update textViewImagePreview -->
+    </method>
+    <!-- Add methods for populating dropdown, table and handling image uploads -->
+    <wdc:attribute name="ProductName" type="string"/>
+    <wdc:attribute name="ProductCategory" type="string"/>
+    <wdc:attribute name="ProductCategoryText" type="string"/>
+    <wdc:attribute name="ProductPrice" type="decimal"/>
+    <wdc:attribute name="ProductDescription" type="string"/>
+    <wdc:attribute name="ProductSpecifications" type="wdc:Table"/> <!--  Structure for specifications table -->
+    <wdc:attribute name="ProductImages" type="wdc:Structure"/> <!-- Structure for image handling -->
+
+
+  </Controller>
+</WebDynpro>
